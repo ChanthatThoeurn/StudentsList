@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Manager</title>
+  <link rel="stylesheet" href="./src/output.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="bg-gray-100 min-h-screen p-6 mt-auto h-auto">
+
+  <div class="max-w-3xl mx-auto bg-blue-200 p-6 rounded-2xl shadow-lg">
+    <h1 class="text-2xl font-bold text-center mb-6">🎓 Student Manager</h1>
+
+    <!-- Add Student Section -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+      <input id="nameInput" type="text" placeholder="Student Name"
+        class="border-amber-200 p-2 rounded w-full focus:ring focus:ring-blue-300">
+      <input id="gradeInput" type="text" placeholder="Grade (A, B, C...)"
+        class="border-amber-200 p-2 rounded w-full focus:ring focus:ring-blue-300">
+      <button onclick="addStudent()"
+        class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded shadow">
+        ➕ Add Student
+      </button>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="flex gap-2 mb-4">
+      <input id="filterGradeInput" type="text" placeholder="Filter by Grade"
+        class="border p-2 rounded w-full focus:ring focus:ring-green-300">
+      <button onclick="filterStudents()"
+        class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded shadow">
+        🔍 Filter
+      </button>
+      <button onclick="resetFilter()"
+        class="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded shadow">
+        ♻ Reset
+      </button>
+    </div>
+
+    <!-- Student List -->
+    <div id="studentList" class="grid grid-cols-1 md:grid-cols-2 gap-3 "></div>
+
+     <!-- Student Count -->
+    <p id="studentCount" class="font-semibold mt-3">Total Students: 0</p>
+  </div>
+
+  <script>
+    const students = [
+    
+    ];
+
+    let displayedStudents = [...students];
+
+    function renderStudents() {
+      const list = document.getElementById("studentList");
+      list.innerHTML = "";
+         document.getElementById("studentCount").textContent =
+        `Total Students: ${displayedStudents.length}`;
+      displayedStudents.forEach((student, index) => {
+        const card = document.createElement("div");
+        card.className = "p-4 bg-slate-200 border-amber-200 rounded-lg shadow flex justify-between";
+        card.innerHTML = ` 
+          <div>
+            <p class="text-gray-600">Student ${index + 1}</p>
+            <p class="font-bold text-sky-900 text-xl">Name is: ${student.name}</p>
+            <p class="text-sky-900 text-xl">Grade: ${student.grade}</p>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+     
+    }
+
+    function addStudent() {
+      const name = document.getElementById("nameInput").value.trim();
+      const grade = document.getElementById("gradeInput").value.trim();
+
+      if (!name || !grade) {
+        alert("Please enter both name and grade.");
+        return;
+      }
+
+      students.push({ name, grade });
+      displayedStudents = [...students];
+      renderStudents();
+
+      document.getElementById("nameInput").value = "";
+      document.getElementById("gradeInput").value = "";
+    }
+
+    function filterStudents() {
+      const filterGrade = document.getElementById("filterGradeInput").value.trim();
+      if (!filterGrade) {
+        alert("Please enter a grade to filter.");
+        return;
+      }
+      displayedStudents = students.filter(s => s.grade.toLowerCase() === filterGrade.toLowerCase());
+      renderStudents();
+    }
+
+    function resetFilter() {
+      displayedStudents = [...students];
+      document.getElementById("filterGradeInput").value = "";
+      renderStudents();
+    }
+
+    // Initial render
+    renderStudents();
+  </script>
+</body>
+</html>
